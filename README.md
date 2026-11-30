@@ -19,6 +19,9 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/YOUR-PROFILE-HERE';
 **2. Write the messages in `data/people.json`.** Every QR code you hand out is
 one entry in this file. Nothing else can produce a card.
 
+On a fresh clone the file doesn't exist yet. Start it from the template:
+`cp data/people.example.json data/people.json`.
+
 There are two kinds of entry.
 
 **Ready card** — you wrote the message yourself:
