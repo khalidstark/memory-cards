@@ -18,6 +18,7 @@ const SAMPLE = {
 async function paintPoem() {
   try {
     const res = await fetch('/data/poem.json', { cache: 'no-cache' });
+    if (!res.ok) return;
     const poem = await res.json();
     if (!poem.verses?.length) return;
 
