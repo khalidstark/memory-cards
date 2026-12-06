@@ -146,7 +146,8 @@ function previewText() {
       ? 'اسم الشخص'
       : 'Their name'
     : pick(entry.name, lang);
-  const fill = (t) => String(pick(t, lang)).replaceAll('{{name}}', who);
+  // A replacer function keeps "$&" in a name from being expanded.
+  const fill = (t) => String(pick(t, lang)).replaceAll('{{name}}', () => who);
   return { front: fill(entry.front), back: fill(entry.back) };
 }
 
