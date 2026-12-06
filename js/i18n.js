@@ -124,3 +124,8 @@ export function pick(value, lang) {
   if (typeof value === 'string') return value;
   return value[lang] || value.en || value.ar || '';
 }
+
+/** True when a { en, ar } pair actually contains something to print. */
+export function hasText(pair) {
+  return [pair?.en, pair?.ar].some((s) => typeof s === 'string' && s.trim());
+}

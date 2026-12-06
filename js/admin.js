@@ -5,7 +5,7 @@
 // see here is exactly what the person will get.
 import { SITE } from './config.js';
 import { renderCard } from './card-render.js';
-import { pick } from './i18n.js';
+import { pick, hasText } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -21,8 +21,6 @@ const BASE_KEY = 'giu-admin-base';
 const isAsk = (e) => Boolean(e?.ask);
 const realSlugs = () => Object.keys(people).filter((k) => !k.startsWith('_'));
 
-/** True when a { en, ar } pair actually contains something to print. */
-const hasText = (pair) => [pair?.en, pair?.ar].some((s) => typeof s === 'string' && s.trim());
 /** A card with no words yet — fine to save as a draft, never fine to publish. */
 const isEmpty = (e) => !hasText(e?.front) && !hasText(e?.back);
 

@@ -11,7 +11,7 @@
 import { SITE, MAX_NAME_LENGTH } from './config.js';
 import { renderCard, isDebug } from './card-render.js';
 import { downloadPdf, saveToPhone, isIOS, withBusy } from './export.js';
-import { STRINGS, mountLangToggle, applyLang, pick } from './i18n.js';
+import { STRINGS, mountLangToggle, applyLang, pick, hasText } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -39,11 +39,6 @@ let answer = null; // the name they typed, once an ask entry is filled in
 let getLang = () => 'en';
 
 const isAsk = () => Boolean(person?.ask);
-
-/** True when a { en, ar } pair actually contains something to print. */
-export function hasText(pair) {
-  return [pair?.en, pair?.ar].some((s) => typeof s === 'string' && s.trim());
-}
 
 /** Collapse whitespace and cap length so a pasted essay can't wreck the layout. */
 function cleanName(raw) {
