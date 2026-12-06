@@ -16,7 +16,11 @@ function loadImage(src) {
       new Promise((resolve, reject) => {
         const img = new Image();
         img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error(`Could not load ${src}`));
+        img.onerror = () => {
+          // Don't keep the failure: the next render should try the network again.
+          imageCache.delete(src);
+          reject(new Error(`Could not load ${src}`));
+        };
         img.src = src;
       }),
     );
