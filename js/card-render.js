@@ -175,7 +175,7 @@ export async function renderCard({ side, text, name = '', lang = 'en', scale = 1
     y += nameSize * style.lineHeight * nameGap;
     ctx.font = `${style.weight === 600 ? 700 : style.weight} ${nameSize}px ${style.family}, system-ui, sans-serif`;
     ctx.fillStyle = TYPE.nameColor;
-    ctx.fillText(rtl ? `— ${name}` : `— ${name}`, centerX, y);
+    ctx.fillText(`— ${name}`, centerX, y);
   }
 
   if (debug) {
