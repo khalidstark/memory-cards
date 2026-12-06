@@ -41,6 +41,10 @@ try {
   );
   process.exit(1);
 }
+if (!people || typeof people !== 'object' || Array.isArray(people)) {
+  console.error('data/people.json must be an object keyed by slug.');
+  process.exit(1);
+}
 const slugs = Object.keys(people).filter((k) => !k.startsWith('_'));
 
 if (!slugs.length) {
