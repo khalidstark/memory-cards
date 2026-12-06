@@ -68,7 +68,7 @@ for (const slug of slugs) {
   const entry = people[slug] || {};
   // "ask" cards have no name yet — the person types it when they scan.
   const ask = Boolean(entry.ask);
-  const name = ask ? slug : entry.name?.en || slug;
+  const name = ask ? slug : entry.name?.en || entry.name?.ar || slug;
   const dataUrl = await QRCode.toDataURL(url, { ...opts, width: 600 });
   entries.push({ slug, name, url, dataUrl, ask });
   console.log(`${slug.padEnd(20)} ${ask ? '[asks for name]'.padEnd(16) : ''.padEnd(16)} ${url}`);
