@@ -169,7 +169,13 @@ async function handleApi(req, res, url) {
 
 function resolveFile(pathname) {
   // normalize() collapses any ../ before we ever touch the filesystem.
-  const rel = normalize(decodeURIComponent(pathname)).replace(/^(\.\.[/\\])+/, '').replace(/^\/+/, '');
+  let decoded;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    return null; // a malformed escape like "%E0%A4" is a bad request, not a server error
+  }
+  const rel = normalize(decoded).replace(/^(\.\.[/\\])+/, '').replace(/^\/+/, '');
   const target = join(ROOT, rel);
   if (target !== ROOT && !target.startsWith(ROOT + sep)) return null; // escaped the project directory
   if (rel && existsSync(target) && extname(target)) return target;
