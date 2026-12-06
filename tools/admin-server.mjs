@@ -3,10 +3,11 @@
  * Local-only admin server.  `npm run admin`
  *
  * Serves the site exactly the way Vercel will (so the card preview is the real
- * thing, not an approximation) and adds three endpoints the admin page needs:
+ * thing, not an approximation) and adds four endpoints the admin page needs:
  *
  *   PUT  /api/people        save data/people.json
  *   GET  /api/qr?slug=&base=  download one QR code as a PNG
+ *   GET  /api/check?slug=&base=  is this card live on the deployed site yet?
  *   GET  /api/health        used by the page to confirm it's talking to us
  *
  * It binds to 127.0.0.1 only. Nothing here is reachable from the network, and
