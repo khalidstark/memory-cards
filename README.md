@@ -227,6 +227,8 @@ js/admin.js         the admin page logic
 js/export.js        PDF + save-to-phone
 js/i18n.js          English/Arabic UI strings and the language toggle
 js/config.js        LinkedIn URL, titles, text safe zones
+vercel.json         clean URLs, the card rewrite and cache headers on Vercel
+serve.json          the same clean URLs and rewrite for `npm run dev`
 data/people.json    who gets a card (one entry per QR code)
 data/poem.json      the Arabic verse on the landing page
 tools/admin-server.mjs  local server behind the admin page
