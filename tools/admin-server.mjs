@@ -17,7 +17,7 @@
 import { createServer } from 'node:http';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
-import { extname, join, normalize, resolve, dirname } from 'node:path';
+import { extname, join, normalize, resolve, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -171,7 +171,7 @@ function resolveFile(pathname) {
   // normalize() collapses any ../ before we ever touch the filesystem.
   const rel = normalize(decodeURIComponent(pathname)).replace(/^(\.\.[/\\])+/, '').replace(/^\/+/, '');
   const target = join(ROOT, rel);
-  if (!target.startsWith(ROOT)) return null; // escaped the project directory
+  if (target !== ROOT && !target.startsWith(ROOT + sep)) return null; // escaped the project directory
   if (rel && existsSync(target) && extname(target)) return target;
   // Clean URLs: /admin -> admin.html
   if (rel && existsSync(`${target}.html`)) return `${target}.html`;
