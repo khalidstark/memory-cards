@@ -67,7 +67,10 @@ function currentCard() {
   };
 }
 
+let paintRun = 0; // bumped per paint so a slow, stale paint can't overwrite a newer one
+
 async function paintCard() {
+  const run = ++paintRun;
   const lang = getLang();
   const t = STRINGS[lang];
   const card = currentCard();
@@ -91,6 +94,7 @@ async function paintCard() {
       scale: 1,
       debug,
     });
+    if (run !== paintRun) return; // a newer paint (e.g. a language switch) took over
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', `${job.tag}: ${job.text}`);
     const frame = $(job.frame);
