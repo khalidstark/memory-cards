@@ -3,8 +3,8 @@
  * Generates one QR code per person in data/people.json, plus a printable
  * A4 sheet you can cut up and hand out.
  *
- *   npm i qrcode
- *   node tools/make-qrs.mjs https://your-site.vercel.app
+ *   npm install
+ *   npm run qr https://your-site.vercel.app
  *
  * Run this LAST, after the site is deployed and the URL is final — printed
  * QR codes can't be edited.
@@ -26,7 +26,7 @@ let QRCode;
 try {
   QRCode = (await import('qrcode')).default;
 } catch {
-  console.error('qrcode is not installed. Run:  npm i qrcode');
+  console.error('qrcode is not installed. Run:  npm install');
   process.exit(1);
 }
 
