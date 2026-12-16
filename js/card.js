@@ -86,14 +86,22 @@ async function paintCard() {
   ];
 
   for (const job of jobs) {
-    const canvas = await renderCard({
-      side: job.side,
-      text: job.text,
-      name: job.name,
-      lang,
-      scale: 1,
-      debug,
-    });
+    let canvas;
+    try {
+      canvas = await renderCard({
+        side: job.side,
+        text: job.text,
+        name: job.name,
+        lang,
+        scale: 1,
+        debug,
+      });
+    } catch {
+      // The artwork or a font failed to load; say so instead of leaving a
+      // skeleton and an unhandled rejection.
+      if (run === paintRun) $('err').textContent = t.loadError;
+      return;
+    }
     if (run !== paintRun) return; // a newer paint (e.g. a language switch) took over
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', `${job.tag}: ${job.text}`);
