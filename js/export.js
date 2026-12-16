@@ -7,6 +7,7 @@
 // ---------------------------------------------------------------------------
 import { CARD_ART, EXPORT_SCALE } from './config.js';
 import { renderCard } from './card-render.js';
+import { STRINGS } from './i18n.js';
 
 /** iPadOS reports as Mac, hence the touch check. */
 export function isIOS() {
@@ -142,6 +143,9 @@ export async function withBusy(button, busyLabel, fn) {
     return await fn();
   } finally {
     button.disabled = false;
-    button.textContent = original;
+    // The language can be switched while the export runs, so restore the label
+    // in the current language rather than the one captured at the start.
+    const current = STRINGS[document.documentElement.lang]?.[button.dataset.i18n];
+    button.textContent = current ?? original;
   }
 }
