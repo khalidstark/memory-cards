@@ -41,7 +41,10 @@ async function paintPoem() {
   }
 }
 
+let paintRun = 0; // bumped per paint so a slow, stale paint can't overwrite a newer one
+
 async function paint(lang) {
+  const run = ++paintRun;
   $('eyebrow').textContent = pick(SITE.eyebrow, lang);
   $('footnote').textContent = pick(SITE.org, lang);
 
@@ -51,6 +54,7 @@ async function paint(lang) {
     lang,
     scale: 1,
   });
+  if (run !== paintRun) return; // the language was switched again while rendering
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', STRINGS[lang].tagline);
   const frame = $('preview');
