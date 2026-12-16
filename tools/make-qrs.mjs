@@ -47,6 +47,14 @@ if (!people || typeof people !== 'object' || Array.isArray(people)) {
 }
 const slugs = Object.keys(people).filter((k) => !k.startsWith('_'));
 
+// Same rule as the admin server: a slug outside this pattern would print a QR
+// code whose URL never reaches a card.
+const badSlugs = slugs.filter((s) => !/^[a-z0-9][a-z0-9-]*$/.test(s));
+if (badSlugs.length) {
+  console.error(`Bad slug(s) in data/people.json (lowercase letters, numbers, dashes): ${badSlugs.join(', ')}`);
+  process.exit(1);
+}
+
 if (!slugs.length) {
   console.error('No people found in data/people.json.');
   process.exit(1);
