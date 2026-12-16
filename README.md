@@ -231,6 +231,8 @@ vercel.json         clean URLs, the card rewrite and cache headers on Vercel
 serve.json          the same clean URLs and rewrite for `npm run dev`
 data/people.json    who gets a card (one entry per QR code)
 data/poem.json      the Arabic verse on the landing page
+data/people.example.json  a starting point to copy to data/people.json
+vendor/jspdf.umd.min.js  jsPDF, bundled so the PDF export needs no CDN
 tools/admin-server.mjs  local server behind the admin page
 tools/make-qrs.mjs  QR codes + printable sheet
 tools/slice-art.mjs one-time artwork slicer
