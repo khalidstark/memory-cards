@@ -49,9 +49,10 @@ const slugs = Object.keys(people).filter((k) => !k.startsWith('_'));
 
 // Same rule as the admin server: a slug outside this pattern would print a QR
 // code whose URL never reaches a card.
-const badSlugs = slugs.filter((s) => !/^[a-z0-9][a-z0-9-]*$/.test(s));
+const RESERVED = new Set(['index', 'admin', 'assets', 'js', 'data', 'vendor', 'qr', 'api', 'card']);
+const badSlugs = slugs.filter((s) => !/^[a-z0-9][a-z0-9-]*$/.test(s) || RESERVED.has(s));
 if (badSlugs.length) {
-  console.error(`Bad slug(s) in data/people.json (lowercase letters, numbers, dashes): ${badSlugs.join(', ')}`);
+  console.error(`Bad slug(s) in data/people.json (lowercase letters, numbers, dashes; not a reserved word): ${badSlugs.join(', ')}`);
   process.exit(1);
 }
 
