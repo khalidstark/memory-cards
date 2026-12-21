@@ -48,12 +48,27 @@ async function paint(lang) {
   $('eyebrow').textContent = pick(SITE.eyebrow, lang);
   $('footnote').textContent = pick(SITE.org, lang);
 
-  const canvas = await renderCard({
-    side: 'front',
-    text: SAMPLE[lang] || SAMPLE.en,
-    lang,
-    scale: 1,
-  });
+  let canvas;
+  try {
+    canvas = await renderCard({
+      side: 'front',
+      text: SAMPLE[lang] || SAMPLE.en,
+      lang,
+      scale: 1,
+    });
+  } catch {
+    // The artwork or a font failed to load; say so instead of leaving a
+    // skeleton and an unhandled rejection.
+    if (run === paintRun) {
+      const frame = $('preview');
+      const msg = document.createElement('p');
+      msg.setAttribute('role', 'alert');
+      msg.textContent = STRINGS[lang].loadError;
+      frame.querySelector('canvas, .skeleton')?.remove();
+      frame.append(msg);
+    }
+    return;
+  }
   if (run !== paintRun) return; // the language was switched again while rendering
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', STRINGS[lang].tagline);
