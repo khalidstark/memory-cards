@@ -8,7 +8,7 @@ No server, no database, no running cost.
 
 ---
 
-## Before you deploy — do these two things
+## Before you deploy — do these three things
 
 **1. Put your LinkedIn URL in `js/config.js`:**
 
