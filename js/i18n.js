@@ -77,7 +77,7 @@ export function getLang() {
   return navigator.language?.startsWith('ar') ? 'ar' : 'en';
 }
 
-export function setLang(lang) {
+function setLang(lang) {
   try {
     localStorage.setItem(KEY, lang);
   } catch {

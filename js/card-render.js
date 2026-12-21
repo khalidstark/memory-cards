@@ -33,7 +33,7 @@ function loadImage(src) {
  * against a fallback face and lay the text out wrong.
  */
 let fontsReady;
-export function ensureFonts() {
+function ensureFonts() {
   if (!fontsReady) {
     fontsReady = (async () => {
       if (!document.fonts) return;
