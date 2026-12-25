@@ -34,7 +34,7 @@ function canvasToBlob(canvas, type = 'image/png', quality) {
   });
 }
 
-function slugify(name) {
+export function slugify(name) {
   return (
     String(name)
       .trim()
