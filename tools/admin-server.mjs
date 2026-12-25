@@ -113,7 +113,10 @@ async function handleApi(req, res, url) {
       if (!r.ok) return json(res, 200, { reachable: false, live: false });
       const remote = await r.json();
       const entry = remote[slug];
-      const same = JSON.stringify(entry) === JSON.stringify(JSON.parse(await readFile(PEOPLE, 'utf8'))[slug]);
+      // A missing or unreadable local file means "nothing to compare against",
+      // not that the live site is unreachable.
+      const local = await readFile(PEOPLE, 'utf8').then(JSON.parse, () => null);
+      const same = local !== null && JSON.stringify(entry) === JSON.stringify(local[slug]);
       return json(res, 200, { reachable: true, live: Boolean(entry), current: same });
     } catch {
       return json(res, 200, { reachable: false, live: false });
