@@ -242,7 +242,7 @@ vendor/jspdf.umd.min.js  jsPDF, bundled so the PDF export needs no CDN
 tools/admin-server.mjs  local server behind the admin page
 tools/make-qrs.mjs  QR codes + printable sheet
 tools/slice-art.mjs one-time artwork slicer
-tests/*.test.mjs    unit tests for the i18n helpers (node --test tests/*.test.mjs)
+tests/*.test.mjs    unit tests for i18n, config, export slugs and the data files (node --test tests/*.test.mjs)
 ```
 
 ---
