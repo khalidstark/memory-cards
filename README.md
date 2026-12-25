@@ -111,6 +111,12 @@ Then try:
 | `/besho?lang=ar` | the same card in Arabic |
 | `/besho?debug=1` | magenta boxes showing where text is allowed to go |
 
+To run the unit tests (no install needed beyond Node):
+
+```bash
+node --test tests/*.test.mjs
+```
+
 ---
 
 ## Deploy
@@ -236,6 +242,7 @@ vendor/jspdf.umd.min.js  jsPDF, bundled so the PDF export needs no CDN
 tools/admin-server.mjs  local server behind the admin page
 tools/make-qrs.mjs  QR codes + printable sheet
 tools/slice-art.mjs one-time artwork slicer
+tests/*.test.mjs    unit tests for the i18n helpers (node --test tests/*.test.mjs)
 ```
 
 ---
