@@ -64,7 +64,7 @@ async function paint(lang) {
       const msg = document.createElement('p');
       msg.setAttribute('role', 'alert');
       msg.textContent = STRINGS[lang].loadError;
-      frame.querySelector('canvas, .skeleton')?.remove();
+      frame.querySelector('canvas, .skeleton, [role="alert"]')?.remove();
       frame.append(msg);
     }
     return;
@@ -73,7 +73,7 @@ async function paint(lang) {
   canvas.setAttribute('role', 'img');
   canvas.setAttribute('aria-label', STRINGS[lang].tagline);
   const frame = $('preview');
-  frame.querySelector('canvas, .skeleton')?.remove();
+  frame.querySelector('canvas, .skeleton, [role="alert"]')?.remove();
   frame.append(canvas);
 }
 
