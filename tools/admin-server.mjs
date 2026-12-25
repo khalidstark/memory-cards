@@ -83,7 +83,9 @@ function validate(people) {
     if (!entry || typeof entry !== 'object') return `"${slug}" is not an object`;
     // Every card carries its own message now — an ask card without one would
     // render blank after the person types their name.
-    if (!entry.front || !entry.back) return `"${slug}" needs front and back text`;
+    if (typeof entry.front !== 'string' || typeof entry.back !== 'string' || !entry.front.trim() || !entry.back.trim()) {
+      return `"${slug}" needs front and back text`;
+    }
     if (entry.workshops) return `"${slug}" uses the old "workshops" format — reload the admin page (⌘R)`;
   }
   return null;
