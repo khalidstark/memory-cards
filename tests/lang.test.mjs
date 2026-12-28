@@ -40,3 +40,15 @@ test('getLang still works when storage is blocked', () => {
   stubBrowser({ storageThrows: true, language: 'ar' });
   assert.equal(getLang(), 'ar');
 });
+
+test('getLang prefers a stored choice over the browser language', () => {
+  stubBrowser({ stored: 'en', language: 'ar-EG' });
+  assert.equal(getLang(), 'en');
+  stubBrowser({ stored: 'ar', language: 'en-US' });
+  assert.equal(getLang(), 'ar');
+});
+
+test('getLang ignores an unsupported stored value', () => {
+  stubBrowser({ stored: 'fr', language: 'ar' });
+  assert.equal(getLang(), 'ar');
+});
