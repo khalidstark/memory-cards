@@ -16,6 +16,10 @@ test('slugify falls back to "card" when nothing usable is left', () => {
   assert.equal(slugify(''), 'card');
 });
 
+test('slugify keeps digits and existing dashes', () => {
+  assert.equal(slugify('Ali-2 Hassan'), 'Ali-2-Hassan');
+});
+
 test('slugify caps the length at 40 characters', () => {
   assert.equal(slugify('x'.repeat(100)).length, 40);
 });
