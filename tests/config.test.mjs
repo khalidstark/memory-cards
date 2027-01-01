@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CARD_LAYOUT, CARD_ART, TYPE, EXPORT_SCALE, MAX_NAME_LENGTH } from '../js/config.js';
+import { CARD_LAYOUT, CARD_ART, TYPE, EXPORT_SCALE, MAX_NAME_LENGTH, SITE } from '../js/config.js';
+import { hasText } from '../js/i18n.js';
 
 test('every card side has artwork and a text box', () => {
   for (const side of ['front', 'back']) {
@@ -24,4 +25,11 @@ test('font size range and export settings are sensible', () => {
   assert.ok(TYPE.minSize > 0 && TYPE.minSize < TYPE.maxSize);
   assert.ok(Number.isInteger(EXPORT_SCALE) && EXPORT_SCALE >= 1);
   assert.ok(Number.isInteger(MAX_NAME_LENGTH) && MAX_NAME_LENGTH > 0);
+});
+
+test('site org and author have text in both languages', () => {
+  for (const key of ['org', 'author']) {
+    assert.ok(hasText({ en: SITE[key].en }), `SITE.${key} has no English text`);
+    assert.ok(hasText({ ar: SITE[key].ar }), `SITE.${key} has no Arabic text`);
+  }
 });
